@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--
+    Recurso Educativo Digital: Ley de los Gases Ideales
+    Desarrollado por: Évar Elena Sevilla Quesada
+    Curso: DISEÑO Y MEDIAC.PEDAG.DE PROPUESTAS EDUC - IIIC2025
+    Programa: Maestría Profesional en Tecnología Educativa
+    Institución: Universidad Estatal a Distancia (UNED)
+    Año: 2024
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley de los Gases Ideales - Recurso Educativo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-atom"></i>
+                <span>Ley de los Gases Ideales</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#teoria" class="nav-link">Teoría</a></li>
+                <li><a href="#video" class="nav-link">Video</a></li>
+                <li><a href="#ejercicios" class="nav-link">Ejercicios</a></li>
+                <li><a href="#evaluacion" class="nav-link">Evaluación</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="hero">
+        <!-- Moléculas de gas flotantes -->
+        <div class="gas-molecules-bg" id="molecules-container">
+            <!-- Las moléculas se crearán dinámicamente con JavaScript -->
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ley de los Gases Ideales</h1>
+                <p class="hero-subtitle">Recurso educativo interactivo para estudiantes de Física universitaria</p>
+                <button class="cta-button" onclick="scrollToSection('teoria')">
+                    <i class="fas fa-play"></i>
+                    Comenzar Aprendizaje
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Teoría -->
+    <section id="teoria" class="theory">
+        <div class="container">
+            <h2>Fundamentos Teóricos</h2>
+            <p class="section-subtitle">Comprende los conceptos esenciales de la ley de los gases ideales</p>
+            
+            <div class="theory-content">
+                <div class="theory-card main-concept">
+                    <div class="concept-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Ecuación de Estado de los Gases Ideales</h3>
+                    </div>
+                    <div class="equation-display">
+                        <span class="math-equation">PV = nRT</span>
+                        <p class="equation-description">La ecuación fundamental que relaciona todas las propiedades de un gas ideal</p>
+                    </div>
+                    <div class="variables-explanation">
+                        <h3><i class="fas fa-atom"></i> Variables de la Ecuación</h3>
+                        <p class="variables-subtitle">Haz clic en cada variable para aprender más</p>
+                        
+            <div class="variables-list">
+                <div class="variable-item" onclick="toggleVariable('pressure')">
+                    <div class="variable-header">
+                        <div class="variable-symbol">P</div>
+                        <div class="variable-info">
+                            <h4>Presión</h4>
+                            <p>Fuerza por unidad de área ejercida por el gas</p>
+                        </div>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="variable-content" id="pressure-content">
+                        <div class="variable-image">
+                            <img src="Presión.png" alt="Diagrama ilustrativo del concepto de presión: fuerza aplicada sobre un área específica, mostrando cómo la presión se distribuye uniformemente sobre una superficie" />
+                        </div>
+                        <div class="variable-details">
+                            <p><strong>Definición:</strong> P = F/A (fuerza dividida por área)</p>
+                            <p><strong>Unidades:</strong> atm, Pa, bar, mmHg</p>
+                            <p><strong>Conversiones:</strong> 1 atm = 101,325 Pa = 1.01325 bar = 760 mmHg</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variable-item" onclick="toggleVariable('volume')">
+                    <div class="variable-header">
+                        <div class="variable-symbol">V</div>
+                        <div class="variable-info">
+                            <h4>Volumen</h4>
+                            <p>Espacio ocupado por el gas</p>
+                        </div>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="variable-content" id="volume-content">
+                        <div class="variable-image">
+                            <img src="volumen.png" alt="Representación visual del concepto de volumen: espacio tridimensional ocupado por un gas, mostrando cómo el volumen puede cambiar según las condiciones del recipiente" />
+                        </div>
+                        <div class="variable-details">
+                            <p><strong>Definición:</strong> Medida del espacio tridimensional que ocupa el gas</p>
+                            <p><strong>Unidades:</strong> L, m³, cm³, mL</p>
+                            <p><strong>Conversiones:</strong> 1 L = 0.001 m³ = 1000 cm³ = 1000 mL</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variable-item" onclick="toggleVariable('moles')">
+                    <div class="variable-header">
+                        <div class="variable-symbol">n</div>
+                        <div class="variable-info">
+                            <h4>Cantidad de Sustancia</h4>
+                            <p>Número de moles de gas presente</p>
+                        </div>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="variable-content" id="moles-content">
+                        <div class="variable-image">
+                            <img src="numero de moles.png" alt="Ilustración del concepto de moles: representación de la cantidad de sustancia en términos de partículas, mostrando la relación entre masa, número de Avogadro y moles" />
+                        </div>
+                        <div class="variable-details">
+                            <p><strong>Definición:</strong> Cantidad de partículas expresada en moles</p>
+                            <p><strong>Número de Avogadro:</strong> 1 mol = 6.022 × 10²³ partículas</p>
+                            <p><strong>Cálculo:</strong> n = masa/masa molar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variable-item" onclick="toggleVariable('constant')">
+                    <div class="variable-header">
+                        <div class="variable-symbol">R</div>
+                        <div class="variable-info">
+                            <h4>Constante Universal</h4>
+                            <p>Constante que relaciona las unidades de presión, volumen, temperatura y cantidad</p>
+                        </div>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="variable-content" id="constant-content">
+                        <div class="variable-details">
+                            <p><strong>Valores según unidades:</strong></p>
+                            <ul>
+                                <li>R = 0.0821 L·atm/mol·K</li>
+                                <li>R = 8.314 J/mol·K</li>
+                                <li>R = 1.987 cal/mol·K</li>
+                            </ul>
+                            <p><strong>Importancia:</strong> Permite relacionar las propiedades macroscópicas del gas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variable-item" onclick="toggleVariable('temperature')">
+                    <div class="variable-header">
+                        <div class="variable-symbol">T</div>
+                        <div class="variable-info">
+                            <h4>Temperatura Absoluta</h4>
+                            <p>Temperatura medida en la escala Kelvin</p>
+                        </div>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="variable-content" id="temperature-content">
+                        <div class="variable-image">
+                            <img src="temperatura.png" alt="Diagrama explicativo de la temperatura absoluta: escala Kelvin con ejemplos de conversión desde Celsius, mostrando el punto cero absoluto y su importancia en la ley de los gases ideales" />
+                        </div>
+                        <div class="variable-details">
+                            <p><strong>Escala Kelvin:</strong> Temperatura absoluta donde 0 K = -273.15°C</p>
+                            <p><strong>Conversión:</strong> K = °C + 273.15</p>
+                            <p><strong>Ejemplos:</strong> 0°C = 273.15 K, 25°C = 298.15 K, 100°C = 373.15 K</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                </div>
+
+                <div class="laws-section">
+                    <div class="laws-intro">
+                        <h3><i class="fas fa-book-open"></i> Leyes Derivadas de los Gases Ideales</h3>
+                        <p>Haz clic en cada ley para explorar sus detalles:</p>
+                    </div>
+                    
+                    <div class="laws-accordion">
+                        <div class="law-item" onclick="toggleLaw('boyle')">
+                            <div class="law-header">
+                                <div class="law-title">
+                                    <div class="card-icon">
+                                        <i class="fas fa-thermometer-half"></i>
+                                    </div>
+                                    <div class="law-info">
+                                        <h4>Ley de Boyle</h4>
+                                        <div class="law-equation">P₁V₁ = P₂V₂</div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down expand-icon"></i>
+                            </div>
+                            <div class="law-content" id="boyle-content">
+                                <div class="law-details">
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-info-circle"></i> Condición</h5>
+                                        <p>Temperatura constante (proceso isotérmico)</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-quote-left"></i> Enunciado</h5>
+                                        <p>A temperatura constante, la presión de un gas es <strong>inversamente proporcional</strong> a su volumen.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h5>
+                                        <p>Si comprimimos un gas reduciendo su volumen a la mitad, la presión se duplica.</p>
+                                        <div class="calculation-example">
+                                            <strong>Cálculo:</strong> Si V₁ = 2L, P₁ = 1 atm, y V₂ = 1L<br>
+                                            Entonces: P₂ = P₁V₁/V₂ = (1 atm)(2L)/(1L) = 2 atm
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-chart-line"></i> Aplicaciones</h5>
+                                        <ul>
+                                            <li>Compresores de aire</li>
+                                            <li>Sistemas de refrigeración</li>
+                                            <li>Medición de presión en recipientes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="law-item" onclick="toggleLaw('charles')">
+                            <div class="law-header">
+                                <div class="law-title">
+                                    <div class="card-icon">
+                                        <i class="fas fa-expand-arrows-alt"></i>
+                                    </div>
+                                    <div class="law-info">
+                                        <h4>Ley de Charles</h4>
+                                        <div class="law-equation">V₁/T₁ = V₂/T₂</div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down expand-icon"></i>
+                            </div>
+                            <div class="law-content" id="charles-content">
+                                <div class="law-details">
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-info-circle"></i> Condición</h5>
+                                        <p>Presión constante (proceso isobárico)</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-quote-left"></i> Enunciado</h5>
+                                        <p>A presión constante, el volumen de un gas es <strong>directamente proporcional</strong> a su temperatura absoluta.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h5>
+                                        <p>Al calentar un gas de 273K a 373K, su volumen aumenta aproximadamente 37%.</p>
+                                        <div class="calculation-example">
+                                            <strong>Cálculo:</strong> Si V₁ = 22.4L, T₁ = 273K, y T₂ = 373K<br>
+                                            Entonces: V₂ = V₁T₂/T₁ = (22.4L)(373K)/(273K) = 30.6L
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-chart-line"></i> Aplicaciones</h5>
+                                        <ul>
+                                            <li>Globos de aire caliente</li>
+                                            <li>Termómetros de gas</li>
+                                            <li>Motores de combustión interna</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="law-item" onclick="toggleLaw('gay-lussac')">
+                            <div class="law-header">
+                                <div class="law-title">
+                                    <div class="card-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <div class="law-info">
+                                        <h4>Ley de Gay-Lussac</h4>
+                                        <div class="law-equation">P₁/T₁ = P₂/T₂</div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down expand-icon"></i>
+                            </div>
+                            <div class="law-content" id="gay-lussac-content">
+                                <div class="law-details">
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-info-circle"></i> Condición</h5>
+                                        <p>Volumen constante (proceso isocórico)</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-quote-left"></i> Enunciado</h5>
+                                        <p>A volumen constante, la presión de un gas es <strong>directamente proporcional</strong> a su temperatura absoluta.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h5>
+                                        <p>En un recipiente cerrado, al duplicar la temperatura, la presión también se duplica.</p>
+                                        <div class="calculation-example">
+                                            <strong>Cálculo:</strong> Si P₁ = 1 atm, T₁ = 300K, y T₂ = 600K<br>
+                                            Entonces: P₂ = P₁T₂/T₁ = (1 atm)(600K)/(300K) = 2 atm
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-chart-line"></i> Aplicaciones</h5>
+                                        <ul>
+                                            <li>Recipientes de gas presurizado</li>
+                                            <li>Sistemas de calefacción</li>
+                                            <li>Medición de temperatura por presión</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="law-item" onclick="toggleLaw('avogadro')">
+                            <div class="law-header">
+                                <div class="law-title">
+                                    <div class="card-icon">
+                                        <i class="fas fa-balance-scale"></i>
+                                    </div>
+                                    <div class="law-info">
+                                        <h4>Ley de Avogadro</h4>
+                                        <div class="law-equation">V₁/n₁ = V₂/n₂</div>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down expand-icon"></i>
+                            </div>
+                            <div class="law-content" id="avogadro-content">
+                                <div class="law-details">
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-info-circle"></i> Condición</h5>
+                                        <p>Presión y temperatura constantes</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-quote-left"></i> Enunciado</h5>
+                                        <p>Volúmenes iguales de gases diferentes contienen el mismo número de moléculas.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h5>
+                                        <p>1 mol de cualquier gas ocupa 22.4 L a 0°C y 1 atm.</p>
+                                        <div class="calculation-example">
+                                            <strong>Volumen molar estándar:</strong> 22.4 L/mol a STP (273K, 1 atm)<br>
+                                            <strong>Ejemplo:</strong> 2 moles de cualquier gas = 44.8 L a STP
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h5><i class="fas fa-chart-line"></i> Aplicaciones</h5>
+                                        <ul>
+                                            <li>Cálculo de volúmenes molares</li>
+                                            <li>Comparación de gases</li>
+                                            <li>Determinación de masas molares</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-card important-concepts">
+                    <h3><i class="fas fa-lightbulb"></i> Conceptos Importantes</h3>
+                    <div class="concepts-list">
+                        <div class="concept-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Gas Ideal:</strong> Un gas que cumple exactamente la ecuación PV = nRT en todas las condiciones.
+                            </div>
+                        </div>
+                        <div class="concept-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Temperatura Absoluta:</strong> Siempre usar Kelvin (K) en los cálculos. K = °C + 273.15
+                            </div>
+                        </div>
+                        <div class="concept-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Condiciones Estándar:</strong> 0°C (273.15K) y 1 atm de presión.
+                            </div>
+                        </div>
+                        <div class="concept-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Volumen Molar:</strong> 22.4 L/mol para cualquier gas ideal en condiciones estándar.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Video -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <h2>Video Educativo</h2>
+            <p class="section-subtitle">Aprende de manera visual con este video explicativo</p>
+            
+            <!-- Video Principal -->
+            <div class="video-main">
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/7uWK3GmeGzY" 
+                        title="Ley de los Gases Ideales - Video Educativo"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Contenido Informativo -->
+            <div class="video-info-grid">
+                <div class="video-info-card">
+                    <div class="video-controls">
+                        <h3><i class="fas fa-info-circle"></i> Contenido del Video</h3>
+                        <div class="video-control-buttons">
+                            <button onclick="toggleVideoInfo()" class="video-control-btn">
+                                <i class="fas fa-list"></i> Temas Cubiertos
+                            </button>
+                            <button onclick="toggleVideoTips()" class="video-control-btn">
+                                <i class="fas fa-lightbulb"></i> Consejos de Aprendizaje
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="video-content hidden" id="video-info-content">
+                        <ul class="video-topics">
+                            <li><i class="fas fa-play-circle"></i> Introducción a los gases ideales</li>
+                            <li><i class="fas fa-play-circle"></i> Deducción de la ecuación PV = nRT</li>
+                            <li><i class="fas fa-play-circle"></i> Aplicaciones prácticas</li>
+                            <li><i class="fas fa-play-circle"></i> Ejemplos resueltos paso a paso</li>
+                            <li><i class="fas fa-play-circle"></i> Relación con las leyes de Boyle, Charles y Gay-Lussac</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="video-content hidden" id="video-tips-content">
+                        <div class="video-tips">
+                            <h4><i class="fas fa-tips"></i> Consejos para el Aprendizaje</h4>
+                            <div class="tips-list">
+                                <div class="tip-item">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>Toma notas mientras ves el video</span>
+                                </div>
+                                <div class="tip-item">
+                                    <i class="fas fa-pause-circle"></i>
+                                    <span>Pausa el video para resolver los ejemplos por tu cuenta</span>
+                                </div>
+                                <div class="tip-item">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Repite las secciones que no comprendas completamente</span>
+                                </div>
+                                <div class="tip-item">
+                                    <i class="fas fa-link"></i>
+                                    <span>Relaciona los conceptos del video con la teoría presentada arriba</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="video-questions-card">
+                    <h3><i class="fas fa-question-circle"></i> Preguntas de Reflexión</h3>
+                    <div class="reflection-questions">
+                            <div class="question-item" onclick="toggleQuestion('q1')">
+                                <div class="question-header">
+                                    <span>¿Por qué es importante usar la temperatura en Kelvin?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="question-answer" id="q1-answer">
+                                    <p>La temperatura en Kelvin es importante porque es la escala de temperatura absoluta. En la ecuación PV = nRT, la temperatura debe estar en Kelvin para que la relación sea proporcional. Si usáramos Celsius, obtendríamos resultados incorrectos porque 0°C no es el cero absoluto.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="question-item" onclick="toggleQuestion('q2')">
+                                <div class="question-header">
+                                    <span>¿Cuándo un gas se comporta como gas ideal?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="question-answer" id="q2-answer">
+                                    <p>Un gas se comporta como gas ideal cuando las moléculas son pequeñas comparadas con el volumen del recipiente, no hay fuerzas de atracción entre las moléculas, y las colisiones son elásticas. Esto ocurre típicamente a bajas presiones y altas temperaturas.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="question-item" onclick="toggleQuestion('q3')">
+                                <div class="question-header">
+                                    <span>¿Cómo se relacionan las leyes de Boyle, Charles y Gay-Lussac con PV = nRT?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="question-answer" id="q3-answer">
+                                    <p>Las leyes de Boyle, Charles y Gay-Lussac son casos especiales de la ecuación PV = nRT cuando una variable se mantiene constante. Por ejemplo, la Ley de Boyle (P₁V₁ = P₂V₂) se obtiene cuando n y T son constantes en PV = nRT.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Ejercicios -->
+    <section id="ejercicios" class="exercises">
+        <div class="container">
+            <h2>Práctica de Evaluación</h2>
+            <p class="section-subtitle">Demuestra tu comprensión resolviendo estos ejercicios paso a paso</p>
+            
+            <div class="exercise-container">
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">1</span>
+                        <h3>Cálculo de Presión</h3>
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                    <div class="exercise-content">
+                        <p class="problem-statement">
+                            Un gas ocupa un volumen de 2.5 L a una temperatura de 300 K. Si hay 0.1 moles de gas, ¿cuál es la presión en atmósferas?
+                        </p>
+                        <div class="given-data-toggle" onclick="toggleData('ex1')">
+                            <h4><i class="fas fa-database"></i> Datos <i class="fas fa-chevron-down"></i></h4>
+                            <div class="given-data hidden" id="ex1-data">
+                                <ul>
+                                    <li>V = 2.5 L</li>
+                                    <li>T = 300 K</li>
+                                    <li>n = 0.1 mol</li>
+                                    <li>R = 0.0821 L·atm/mol·K</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="solution-hints-toggle" onclick="toggleHints('ex1')">
+                            <h4><i class="fas fa-lightbulb"></i> Sugerencias para resolver <i class="fas fa-chevron-down"></i></h4>
+                            <div class="solution-hints hidden" id="ex1-hints">
+                                <ol>
+                                    <li>¿Qué ecuación relaciona presión, volumen, temperatura y cantidad de gas?</li>
+                                    <li>¿Qué variable necesitas despejar de la ecuación?</li>
+                                    <li>¿Qué valores conoces y cuál es el valor de la constante R?</li>
+                                    <li>Realiza el cálculo paso a paso y verifica tu resultado.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="exercise-input">
+                            <label>Tu respuesta (atm):</label>
+                            <input type="number" id="ex1-answer" step="0.001" placeholder="0.000">
+                            <button onclick="checkExercise1()">Verificar</button>
+                            <button onclick="showSolution('ex1')" class="solution-btn hidden" id="ex1-solution-btn">Ver Solución</button>
+                        </div>
+                        <div id="ex1-feedback" class="feedback"></div>
+                        <div id="ex1-solution" class="solution hidden"></div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">2</span>
+                        <h3>Cambio de Volumen (Ley de Charles)</h3>
+                        <span class="difficulty medium">Medio</span>
+                    </div>
+                    <div class="exercise-content">
+                        <p class="problem-statement">
+                            Un gas a 1 atm y 273 K ocupa 22.4 L. Si la temperatura aumenta a 373 K manteniendo la presión constante, ¿cuál es el nuevo volumen?
+                        </p>
+                        <div class="given-data-toggle" onclick="toggleData('ex2')">
+                            <h4><i class="fas fa-database"></i> Datos <i class="fas fa-chevron-down"></i></h4>
+                            <div class="given-data hidden" id="ex2-data">
+                                <ul>
+                                    <li>P₁ = P₂ = 1 atm (constante)</li>
+                                    <li>V₁ = 22.4 L</li>
+                                    <li>T₁ = 273 K</li>
+                                    <li>T₂ = 373 K</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="solution-hints-toggle" onclick="toggleHints('ex2')">
+                            <h4><i class="fas fa-lightbulb"></i> Sugerencias para resolver <i class="fas fa-chevron-down"></i></h4>
+                            <div class="solution-hints hidden" id="ex2-hints">
+                                <ol>
+                                    <li>¿Qué ley relaciona volumen y temperatura a presión constante?</li>
+                                    <li>¿Cuál es la fórmula matemática de esta ley?</li>
+                                    <li>¿Qué variable necesitas encontrar y cuáles conoces?</li>
+                                    <li>Realiza el cálculo y verifica que el volumen aumenta con la temperatura.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="exercise-input">
+                            <label>Tu respuesta (L):</label>
+                            <input type="number" id="ex2-answer" step="0.1" placeholder="0.0">
+                            <button onclick="checkExercise2()">Verificar</button>
+                            <button onclick="showSolution('ex2')" class="solution-btn hidden" id="ex2-solution-btn">Ver Solución</button>
+                        </div>
+                        <div id="ex2-feedback" class="feedback"></div>
+                        <div id="ex2-solution" class="solution hidden"></div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">3</span>
+                        <h3>Cálculo de Moles</h3>
+                        <span class="difficulty medium">Medio</span>
+                    </div>
+                    <div class="exercise-content">
+                        <p class="problem-statement">
+                            ¿Cuántos moles de gas hay en un recipiente de 5.0 L a 2.0 atm y 298 K?
+                        </p>
+                        <div class="given-data-toggle" onclick="toggleData('ex3')">
+                            <h4><i class="fas fa-database"></i> Datos <i class="fas fa-chevron-down"></i></h4>
+                            <div class="given-data hidden" id="ex3-data">
+                                <ul>
+                                    <li>V = 5.0 L</li>
+                                    <li>P = 2.0 atm</li>
+                                    <li>T = 298 K</li>
+                                    <li>R = 0.0821 L·atm/mol·K</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="solution-hints-toggle" onclick="toggleHints('ex3')">
+                            <h4><i class="fas fa-lightbulb"></i> Sugerencias para resolver <i class="fas fa-chevron-down"></i></h4>
+                            <div class="solution-hints hidden" id="ex3-hints">
+                                <ol>
+                                    <li>¿Qué ecuación necesitas usar para encontrar la cantidad de moles?</li>
+                                    <li>¿Qué variable necesitas despejar de PV = nRT?</li>
+                                    <li>¿Cuáles son los valores conocidos y el valor de R?</li>
+                                    <li>Realiza el cálculo y verifica que las unidades sean correctas.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="exercise-input">
+                            <label>Tu respuesta (mol):</label>
+                            <input type="number" id="ex3-answer" step="0.001" placeholder="0.000">
+                            <button onclick="checkExercise3()">Verificar</button>
+                            <button onclick="showSolution('ex3')" class="solution-btn hidden" id="ex3-solution-btn">Ver Solución</button>
+                        </div>
+                        <div id="ex3-feedback" class="feedback"></div>
+                        <div id="ex3-solution" class="solution hidden"></div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">4</span>
+                        <h3>Asociación de Conceptos</h3>
+                        <span class="difficulty easy">Fácil</span>
+                    </div>
+                    <div class="exercise-content">
+                        <p class="problem-statement">
+                            Relaciona cada ley de los gases con su ecuación correspondiente:
+                        </p>
+                        <div class="drag-drop-container">
+                            <div class="drop-zones">
+                                <div class="drop-zone" data-law="boyle">
+                                    <span>Ley de Boyle</span>
+                                </div>
+                                <div class="drop-zone" data-law="charles">
+                                    <span>Ley de Charles</span>
+                                </div>
+                                <div class="drop-zone" data-law="gay-lussac">
+                                    <span>Ley de Gay-Lussac</span>
+                                </div>
+                                <div class="drop-zone" data-law="avogadro">
+                                    <span>Ley de Avogadro</span>
+                                </div>
+                            </div>
+                            <div class="draggable-items">
+                                <div class="draggable-item" draggable="true" data-law="boyle">
+                                    P₁V₁ = P₂V₂
+                                </div>
+                                <div class="draggable-item" draggable="true" data-law="charles">
+                                    V₁/T₁ = V₂/T₂
+                                </div>
+                                <div class="draggable-item" draggable="true" data-law="gay-lussac">
+                                    P₁/T₁ = P₂/T₂
+                                </div>
+                                <div class="draggable-item" draggable="true" data-law="avogadro">
+                                    V₁/n₁ = V₂/n₂
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ex4-feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">5</span>
+                        <h3>Problema Complejo</h3>
+                        <span class="difficulty hard">Difícil</span>
+                    </div>
+                    <div class="exercise-content">
+                        <p class="problem-statement">
+                            Un gas ideal se encuentra inicialmente a 1.5 atm, 2.0 L y 300 K. Si se comprime isotérmicamente hasta 3.0 atm, ¿cuál será su nuevo volumen? Luego, si se calienta a volumen constante hasta 400 K, ¿cuál será la presión final?
+                        </p>
+                        <div class="given-data-toggle" onclick="toggleData('ex5')">
+                            <h4><i class="fas fa-database"></i> Datos <i class="fas fa-chevron-down"></i></h4>
+                            <div class="given-data hidden" id="ex5-data">
+                                <ul>
+                                    <li>Estado inicial: P₁ = 1.5 atm, V₁ = 2.0 L, T₁ = 300 K</li>
+                                    <li>Estado intermedio: P₂ = 3.0 atm, T₂ = 300 K (isotérmico)</li>
+                                    <li>Estado final: V₃ = V₂, T₃ = 400 K (isocórico)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="solution-hints-toggle" onclick="toggleHints('ex5')">
+                            <h4><i class="fas fa-lightbulb"></i> Sugerencias para resolver <i class="fas fa-chevron-down"></i></h4>
+                            <div class="solution-hints hidden" id="ex5-hints">
+                                <ol>
+                                    <li>¿Qué proceso ocurre primero y qué ley aplicas?</li>
+                                    <li>¿Qué proceso ocurre después y qué ley aplicas?</li>
+                                    <li>¿Cuáles son las condiciones de cada proceso (isotérmico/isocórico)?</li>
+                                    <li>Resuelve paso a paso: primero el volumen, luego la presión final.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="exercise-input">
+                            <label>Volumen final (L):</label>
+                            <input type="number" id="ex5-volume" step="0.1" placeholder="0.0">
+                            <label>Presión final (atm):</label>
+                            <input type="number" id="ex5-pressure" step="0.1" placeholder="0.0">
+                            <button onclick="checkExercise5()">Verificar</button>
+                            <button onclick="showSolution('ex5')" class="solution-btn hidden" id="ex5-solution-btn">Ver Solución</button>
+                        </div>
+                        <div id="ex5-feedback" class="feedback"></div>
+                        <div id="ex5-solution" class="solution hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Evaluación -->
+    <section id="evaluacion" class="evaluation">
+        <div class="container">
+            <h2>Evaluación del Aprendizaje</h2>
+            <p>Demuestra tu comprensión de la ley de los gases ideales</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                    </div>
+                    <span id="quiz-counter">Pregunta 1 de 5</span>
+                </div>
+
+                <div class="quiz-question" id="quiz-question">
+                    <h3 id="question-text">¿Cuál es la ecuación de la ley de los gases ideales?</h3>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Las opciones se generarán dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="prev-btn" class="quiz-btn" disabled>Anterior</button>
+                    <button id="next-btn" class="quiz-btn">Siguiente</button>
+                    <button id="submit-btn" class="quiz-btn submit-btn" style="display: none;">Finalizar</button>
+                </div>
+
+                <div class="quiz-results" id="quiz-results" style="display: none;">
+                    <h3>Resultados de la Evaluación</h3>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="final-score">0</span>%
+                        </div>
+                        <p id="score-message"></p>
+                    </div>
+                    <div class="detailed-results" id="detailed-results"></div>
+                    <button onclick="resetQuiz()" class="retry-btn">Intentar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Recurso Educativo</h4>
+                    <p>Ley de los Gases Ideales para estudiantes de Física universitaria</p>
+                    <p class="accessibility-note">✓ Cumple con estándares de accesibilidad web (WCAG 2.1)</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Útiles</h4>
+                    <ul>
+                        <li><a href="https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_es.html" target="_blank">Simulador PhET</a></li>
+                        <li><a href="https://openstax.org/books/qu%C3%ADmica-2ed/pages/9-2-relaciones-entre-presion-volumen-cantidad-y-temperatura-la-ley-de-los-gases-ideales" target="_blank">OpenStax Química - Ley de los Gases Ideales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Autoría</h4>
+                    <p class="author-name">Évar Elena Sevilla Quesada</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
